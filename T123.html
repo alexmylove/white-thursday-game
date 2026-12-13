@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Белый четверг · Код для Тильды</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(20px,7vw,72px) 20px;max-width:760px;background:#0f172a;color:#fff;font:17px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.04;letter-spacing:-.04em;margin:.4em 0}
+small,a{color:#ffd36b}p{color:#ccd6e6}label{display:block;font-weight:650;margin-top:1.4em}
+input,textarea,select,button{padding:14px;border:1px solid #53627a;border-radius:12px;background:#1a263e;color:#fff;font:inherit;width:100%;margin-top:7px}
+textarea {resize:vertical;font:15px/1.45 monospace;min-height:180px;background:#090e1b}
+button{color:#111a2e;background:#ffcf56;font-weight:700;cursor:pointer}button:disabled{opacity:.5}
+#info{font-size:15px}a{overflow-wrap:anywhere}
+</style>
+<small>БЕЛЫЙ ЧЕТВЕРГ · T123</small>
+<h1>Код для Тильды</h1>
+<p>Выбери размещение игры. Скопируй код в «Контент» блока T123, обнули отступы блока и опубликуй страницу.</p>
+<label>Где опубликована игра
+<select id="service"><option value="pages">GitHub Pages · white-thursday-game</option><option value="url">Cloudflare Pages или свой адрес</option><option value="live">Готовая версия на Sites</option></select></label>
+<label id="field"><span>Логин GitHub или имя организации</span>
+<input id="address" placeholder="Например, alex" autocomplete="off" spellcheck="false"></label>
+<p id="info" role="status"></p>
+<label>Код блока<textarea id="code" readonly spellcheck="false"></textarea></label>
+<button id="copy" disabled>Скопировать код</button>
+<p><a id="open" target="_blank" rel="noopener" hidden>Открыть игру в новой вкладке ↗</a></p>
+<script>
+const $=id=>document.getElementById(id);
+const service=$('service'),address=$('address'),code=$('code'),copy=$('copy'),openLink=$('open');
+function update(){
+  const pages=service.value==='pages', live=service.value==='live', raw=address.value.trim();
+  $('field').hidden=live;
+  $('field').querySelector('span').textContent=pages?'Логин GitHub или имя организации':'Полная HTTPS-ссылка на опубликованную игру';
+  address.placeholder=pages?'Например, alex':'https://white-thursday-game.pages.dev/';
+  let url='';
+  if(live)url='https://makhnovskii-arcade.alexmyl0ve.chatgpt.site/';
+  else if(pages && /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(raw))url='https://'+raw.toLowerCase()+'.github.io/white-thursday-game/';
+  else if(!pages && /^https:\/\//i.test(raw)){
+    try{
+      const u=new URL(raw);
+      if(!u.username&&!u.password&&!['github.com','raw.githubusercontent.com'].includes(u.hostname))url=u.href;
+    } catch {}
+  }
+  openLink.hidden=copy.disabled=!url;
+  openLink.href=url;
+  copy.textContent='Скопировать код';
+  $('info').textContent=url|| (pages?'Введи логин без @. Для другого имени репозитория выбери вариант со своим адресом.':'Укажи адрес страницы игры, которая уже открывается в браузере.');
+  code.value=url?`<iframe title="Белый четверг — Антон Махновский"
+  src="${url.replaceAll('&','&amp;').replaceAll('"','&quot;')}"
+  allow="clipboard-write"
+  style="display:block;width:100%;height:100vh;height:100dvh;border:0">
+</iframe>`:'';
+}
+service.onchange=()=>{address.value='';update()};
+address.oninput=update;
+copy.onclick=async()=>{
+  code.select();
+  try{await navigator.clipboard.writeText(code.value);copy.textContent='Код скопирован'}catch{copy.textContent='Код выделен. Нажми Ctrl+C или ⌘C'}
+};
+update()
+</script>
+</html>

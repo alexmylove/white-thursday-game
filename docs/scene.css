@@ -1,0 +1,109 @@
+#scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.sc-frame, .sc-photo, .sc-back, .sc-back::before, .sc-town, .sc-front, .sc-sky, .sc-vapor, .sc-target {
+  position: absolute;
+  pointer-events: none;
+}
+.sc-frame {
+  --buildings: none;
+  --near: none;
+}
+.sc-photo, .sc-back, .sc-back::before, .sc-town, .sc-front {
+  inset: 0;
+}
+.sc-back, .sc-back::before, .sc-town, .sc-front {
+  content: "";
+  background: var(--photo) center / 100% 100% no-repeat;
+  transition: transform .6s cubic-bezier(.15,.55,.3,1);
+}
+
+/* Extra headroom for the navigation on shorter and squarer screens.
+   Only the empty strip of sky extends into the top margin. */
+.sc-back::before {
+  inset: auto 0 100%;
+  height: 6.5%;
+  background-size: 100% auto;
+  background-position: center top;
+  transform-origin: center top;
+  transform: translateY(100%) scaleY(var(--sky-scale));
+  transition: none;
+  margin-bottom: -1px;
+}
+.sc-portrait .sc-back::before { display: none; }
+.sc-portrait .sc-back { transform: none; }
+.sc-sky {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  bottom: 0;
+  left: 0;
+  opacity: .24;
+}
+.sc-photo[data-theme="night"] .sc-sky { opacity: .068; }
+.sc-vapor {
+  background: url('./sky/cirrus.svg') center / contain no-repeat;
+  aspect-ratio: 100/21;
+  width: 49%;
+  left: 28%;
+  top: 16%;
+  animation: sc-drift 65s ease-in-out infinite alternate;
+}
+.sc-vapor:nth-child(2) {
+  top: 40%; left: -12%; width: 55%;
+  animation-duration: 93s;
+  animation-delay: -64s;
+}
+.sc-vapor:nth-child(3) {
+  top: -3%; left: 5%; width: 34%; opacity: .65;
+  animation-delay: -42s;
+  animation-duration: 76s;
+}
+.sc-portrait .sc-vapor:nth-child(3) { top: -62%; width: 78%; }
+.sc-portrait .sc-vapor:first-child { top: 5%; width: 60%; }
+@keyframes sc-drift {
+  from { transform: translateX(-24%); }
+  to { transform: translateX(24%); }
+}
+
+.sc-town, .sc-front, .sc-target {
+  transform: var(--near);
+  transition: transform .6s cubic-bezier(.15,.55,.3,1);
+}
+.sc-town {
+  transform: var(--buildings);
+  mask: var(--town) center bottom / 100% auto no-repeat;
+}
+.sc-front {
+  mask: var(--matte) center bottom / 100% auto no-repeat;
+}
+.sc-target {
+  display: none;
+  width: 100%;
+  height: auto;
+  left: 0;
+  bottom: 0;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .sc-target { display: block; }
+  .sc-target path { pointer-events: fill; cursor: none; }
+  .sc-target path:focus { outline:none }
+  .sc-target path:focus-visible {
+    outline: none;
+    stroke: white;
+    stroke-width: 2px;
+    stroke-dasharray: 6 6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-vapor { animation: none; }
+  .sc-back, .sc-back::before, .sc-town, .sc-front, .sc-target { transition: none; }
+}
+.sc-sign-wrap { position:absolute;inset:0;pointer-events:none;transform:var(--near);transition:transform .6s cubic-bezier(.15,.55,.3,1) }
+.sc-sign {position:absolute;width:100%;height:auto;inset:auto 0 0;filter:drop-shadow(2px 3px 1.5px #160c1580)}
+.sc-photo[data-theme=night] .sc-sign {filter:drop-shadow(0 0 3px #ffd2849c) drop-shadow(0 0 11px #ffa32999)}
+@media (prefers-reduced-motion: reduce){.sc-sign-wrap {transition:none}}

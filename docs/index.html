@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <base target="_top">
+  <title>Белый четверг — Антон Махновский</title>
+  <meta name="description" content="Курсы, лекции и эфиры Антона Махновского. Откройте сайт на компьютере и нажмите на Антона, чтобы сыграть в «Уничтожь манипуляции».">
+  <meta name="theme-color" content="#50668d">
+  <link rel="icon" type="image/svg+xml" href="./book.svg">
+  <link rel="preload" href="./brand/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./brand/fonts.css">
+  <link rel="stylesheet" href="./scene.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div id="scene"></div>
+  <div class="shade"></div>
+  <header class="glass">
+    <a class="brand" aria-label="На сайт Антона Махновского" href="https://makhnovskii.ru/"><img src="./brand/anton.webp" alt=""><span>Антон<br>Махновский</span></a>
+    <nav id="navigation" aria-label="Главное меню">
+      <a href="https://makhnovskii.ru/vse-programmy">Программы</a>
+      <a href="https://makhnovskii.ru/live#soon">Эфиры</a>
+      <a href="https://makhnovskii.ru/live#all-rec">Записи</a>
+      <a href="https://makhnovskii.ru/anatomiya-ubezhdeniy#about">Об авторе</a>
+      <a href="https://makhnovskii.ru/otzyvy">Отзывы</a>
+    </nav>
+    <div class="tools">
+      <div class="modes" role="group" aria-label="Время суток">
+        <button data-mode="day" title="День" aria-label="День">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2.5m0 17V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        </button>
+        <button data-mode="auto" title="По времени устройства. День с 07:00 до 23:00" aria-label="Автоматически по времени устройства">Авто</button>
+        <button data-mode="night" title="Ночь" aria-label="Ночь">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.1 9.1 0 0 1 9.9 3.1a9.2 9.2 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
+        </button>
+      </div>
+      <a class="account" href="https://online.makhnovskii.ru/cms/system/login" aria-label="Личный кабинет">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c0-4.1 2.8-6.3 7.5-6.3s7.5 2.2 7.5 6.3"/></svg>
+        <span>Личный кабинет</span>
+      </a>
+      <button id="burger" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <h1>Антон<br>Махновский</h1>
+    <p>Белый четверг — это вам не игрушки.<br>Тут всё серьёзно.</p>
+    <a class="primary" href="https://makhnovskii.ru/belyi-chetverg-2026">
+      Выиграть скидку
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10c2 0 3 2 4 5l1 5c.4 2-1.6 3.2-3 2l-3-3H8l-3 3c-1.4 1.2-3.4 0-3-2l1-5c1-3 2-5 4-5Zm0 3v5m-2.5-2.5h5m5.5 0h.1m3-2h.1"/></svg>
+    </a>
+  </main>
+  <a class="author-link glass" href="https://alexmylove.site/?utm_source=makhnovskii_game&amp;utm_medium=referral&amp;utm_campaign=white_thursday&amp;utm_content=landing" target="_blank" rel="noopener">Игра разработана <strong>Alex Mylove</strong><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+
+  <div class="game-cursor" aria-hidden="true" hidden>
+    <svg class="hand" viewBox="0 0 22 26" fill="#fff">
+      <path d="M6 1h4v8h4v2h4v2h3v9h-2v3H7v-3H5v-2H3v-3H1v-5h3v2h2Z" stroke="#101c33" stroke-width="2"/>
+      <path d="M10 8v6m4-4v5m4-3v4" stroke="#101c33" stroke-width="2"/>
+      <path d="M7 21h11v2H7Z" fill="#acc0db"/>
+    </svg>
+    <div class="hint">
+      <strong><img alt="" src="./book.svg" width="21" height="21"> Играть в «Уничтожь манипуляции»</strong>
+      <span>Больше очков — больше скидка</span>
+    </div>
+  </div>
+  <dialog id="arcade" aria-label="Уничтожь манипуляции"></dialog>
+</body>
+</html>
